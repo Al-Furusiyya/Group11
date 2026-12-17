@@ -1,0 +1,53 @@
+Built 6938 Lab4 instruction words; 32768-word initialized RAM image.
+PASS: standalone QPF/QSF sources, CPU image, top/device, relative dependencies; no host or hardware traffic-controller source
+PASS: CPU direction 0 movement 0; center yield and completion
+PASS: CPU direction 0 movement 1; center yield and completion
+PASS: CPU direction 0 movement 2; center yield and completion
+PASS: CPU direction 1 movement 0; center yield and completion
+PASS: CPU direction 1 movement 1; center yield and completion
+PASS: CPU direction 1 movement 2; center yield and completion
+PASS: CPU direction 2 movement 0; center yield and completion
+PASS: CPU direction 2 movement 1; center yield and completion
+PASS: CPU direction 2 movement 2; center yield and completion
+PASS: CPU direction 3 movement 0; center yield and completion
+PASS: CPU direction 3 movement 1; center yield and completion
+PASS: CPU direction 3 movement 2; center yield and completion
+PASS: CPU pedestrian 0 with compatible moving traffic
+PASS: CPU pedestrian 1 with compatible moving traffic
+PASS: CPU pedestrian 2 with compatible moving traffic
+PASS: CPU pedestrian 3 with compatible moving traffic
+PASS: 60 seconds default, pause/resume, reset/restart
+PASS: staged left turn through emergency hold/release
+PASS: latest queued direction and movement
+PASS: all directions requested after established default traffic
+PASS: all 16 service vehicle/direction combinations enter, exit and auto-restore
+PASS: emergency vehicles never stop while visible in all 12 type/direction cases
+PASS: every emergency travels with visible moving cars ahead and behind, and other approaches remain populated
+PASS: all four school bus directions cross before holding every vehicle for 180 boarding frames
+PASS: four established-traffic requests clear the approach before continuous emergency arrival
+PASS: repeated EW/NS idle alternation with safe clearance
+PASS: fault > emergency > pedestrian > bus > normal
+PASS: active WALK finishes during fault, emergency resumes after release
+PASS: firetruck preempts not-yet-admitted bus, then bus is served
+PASS: bus already crossing completes far-side boarding before queued ambulance
+PASS: pause, fault and queued emergency during school bus boarding
+PASS: 10000 seeded mixed-input frames with turn/WALK requests and emergency holds
+PASS: 89477 checked firmware frames; peak CPU work 182268 / 840000 clocks
+PASS: generated instruction trace and 32 CPU/display golden frames
+PASS: generated 32 late-state RTL checkpoints, including rolling service crossings and far-side boarding
+PASS: 20000 actual Lab4 instruction retirements match independent ISA registers, flags and PC
+sim/tb_cpu_trace.v:29: $finish called at 1617311000 (1ps)
+PASS: 32 complete CPU-generated frames match ISA reference; all 88 display words; atomic blanking commits
+PASS: measured RTL work fits native frame budget; peak=158664 / 840000 CLOCK_50 cycles
+PASS: stopping the CPU stops traffic updates while the peripheral/video frame counter continues
+PASS: physical reset and SW0 start reproduce clean firmware startup
+sim/tb_cpu_frames.v:75: $finish called at 76420620000 (1ps)
+PASS: actual Lab4 RTL matches 32 executed-firmware checkpoints over 64 late frames, including rolling service crossings and far-side boarding
+sim/tb_late_states.v:46: $finish called at 124994660000 (1ps)
+PASS: real PS2 receiver -> Lab4 firmware: Run, N/T/L, South, P/W, emergency, Esc, Pause, Reset
+sim/tb_keyboard_cpu.v:46: $finish called at 74872440000 (1ps)
+PASS: registered RGB/sync/blank match and remain stable at DAC sampling edge
+sim/tb_vga_output.v:23: $finish called at 34011000 (1ps)
+PASS: 16 distinct service sprite orientations, larger silhouettes, responsive left arrows and boarding anchors
+sim/tb_priority_scene.v:72: $finish called at 35000 (1ps)
+PASS: all firmware, actual CPU RTL, keyboard, VGA and package checks
