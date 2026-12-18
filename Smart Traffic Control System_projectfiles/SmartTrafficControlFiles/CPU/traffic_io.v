@@ -1,5 +1,5 @@
-// This is only our input queue and display back buffer.
-// The CPU decides the lights and every car position in firmware/*.asm.
+// only our input queue and display back buffer.
+// CPU decides the lights and every car position in firmware/*.asm.
 // Keeping the finished frame hidden until blanking prevents half-updated cars.
 module traffic_io(
  input wire clk,reset,frame_tick,
@@ -44,7 +44,7 @@ module traffic_io(
    auto_meta<=auto_run;auto_sync<=auto_meta;auto_old<=auto_sync;
    frame_done<=0;
    if(frame_tick)frame_id<=frame_id+1'b1;
-   // SW0 adds the same Run command as the keyboard. It does not run traffic.
+   // SW0 adds the same Run command as the keyboard. It does not run traffic
    if(key_valid || start_edge)begin
     if(key_count<16 || pop_key)begin
      keys[wrptr[3:0]]<=key_valid ? key_command : 5'd1;
