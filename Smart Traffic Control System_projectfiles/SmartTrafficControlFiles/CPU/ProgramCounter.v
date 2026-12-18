@@ -2,10 +2,8 @@ module ProgramCounter #(parameter WIDTH=15) (
     input wire clk,
     input wire reset,
 
-    // Normal sequential execution
     input wire enable,
 
-    // Branch or jump execution
     input wire load_enable,
     input wire [WIDTH-1:0] load_value,
 
