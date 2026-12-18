@@ -19,15 +19,12 @@ module bram
     output reg [DATA_WIDTH-1:0] q_b
 );
 
-    // True dual-port memory array
     reg [DATA_WIDTH-1:0] ram [0:(2**ADDR_WIDTH)-1];
 
-    // Load the CPU program and data.
     initial begin
         $readmemh(INIT_FILE, ram);
     end
 
-    // Port A
     always @(posedge clk) begin
         if (we_a) begin
             ram[addr_a] <= data_a;
@@ -38,7 +35,6 @@ module bram
         end
     end
 
-    // Port B
     always @(posedge clk) begin
         if (we_b) begin
             ram[addr_b] <= data_b;
