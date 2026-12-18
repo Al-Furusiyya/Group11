@@ -90,7 +90,6 @@ module CPUControl (
     // Control outputs for each state
     always @(state) begin
 
-        // Default values
         instruction_memory_enable = 1'b0;
         data_memory_enable = 1'b0;
         data_memory_write = 1'b0;
@@ -103,12 +102,10 @@ module CPUControl (
 
         case (state)
 
-            // Request the instruction from BRAM Port A.
             FETCH: begin
                 instruction_memory_enable = 1'b1;
             end
 
-            // Save the instruction and increment the PC.
             CAPTURE: begin
                 instruction_enable = 1'b1;
                 pc_enable = 1'b1;
@@ -126,29 +123,24 @@ module CPUControl (
                 branch_jump_enable = 1'b0;
             end
 
-            // Execute an ALU instruction.
             EXECUTE: begin
                 execute_enable = 1'b1;
             end
 
-            // Request data from BRAM Port B.
             LOAD_REQUEST: begin
                 data_memory_enable = 1'b1;
                 data_memory_write = 1'b0;
             end
 
-            // Write the BRAM output into Rdest.
             LOAD_WRITE: begin
                 load_write_enable = 1'b1;
             end
 
-            // Write Rsrc into BRAM.
             STORE_WRITE: begin
                 data_memory_enable = 1'b1;
                 data_memory_write = 1'b1;
             end
 
-            // Evaluate the branch or jump and update the PC.
             BRANCH_JUMP: begin
                 branch_jump_enable = 1'b1;
             end
